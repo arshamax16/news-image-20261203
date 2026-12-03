@@ -597,7 +597,11 @@ def draw_timeline():
     for dx, label in zip(dots, TIMELINE):
         circle(dx, y + 18, 5, RED)
         circle(dx, y + 18, 2, CREAM)
-        text_center(dx, y + 25, label, 1.2, INK)
+        # scale 1.5 (not 1.2): the non-integer 1.2 sampler duplicates each
+        # glyph's first column, so labels smear and collide; at 1.5 the
+        # measured widths (205/187/187/169) still leave 44-62 px gaps
+        # between labels centred on the dots.
+        text_center(dx, y + 25, label, 1.5, INK)
 
 
 def draw_briefs():
