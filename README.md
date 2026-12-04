@@ -2,26 +2,39 @@
 [![rank](https://make.fun/badge/news-image-20261203/arshamax16/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/arshamax16/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
-# World News — Thursday, 3 December 2026
+# The World in One Day — Thursday, 3 December 2026
 
-A program that sums up 3 December 2026's world news in one image:
-`main.py` draws a flat-vector newspaper page (1024x1024 PNG) with six
-stories from around the globe and writes it to `/output/entry.png`.
+A single 1024x1024 PNG newspaper page that sums up 3 December 2026's
+world news in **33 stories**: 3 heroes, 12 cards, and 18 ALSO briefs,
+across 7 regions, with a stats row, a UTC timeline, a dotted world map
+with 15 numbered pins, and a DATE CHECK box that keeps nearby dates
+honest (stories that actually happened on 1–2 December are labelled
+with their real day instead of being dressed up as 3 December).
 
-## The six stories
+The image is rendered by `draw-v4.py` (pure Python 3 standard library,
+Pillow-free flat-vector drawing) and shipped as `entry.png`. `main.py`
+is a small stdlib-only copy program: it copies the vendored `entry.png`
+next to it into `$MAKEFUN_OUTPUT_DIR/entry.png` and verifies the copy
+is a real PNG of the same size.
 
-1. **Buffett dies at 96** — tributes pour in for the Oracle of Omaha
-   (Berkshire Hathaway / CNN / WSJ).
-2. **Caine dies at 93** — two-time Oscar winner, star of *Alfie* and *Zulu*
-   (family statement via CNN / PEOPLE).
-3. **Kim in Beijing** — first state visit by a North Korean leader to China
-   in 44 years; Xi welcomes Kim (CCTV / AP / NPR).
-4. **Epstein files bill passes** — US Senate passes the bill unanimously;
-   it now goes to President Trump (AP / WSJ / NPR).
-5. **India votes a bigger House** — Lok Sabha passes bills to grow to
-   850 seats, with 33% reserved for women (LiveLaw / Le Monde).
-6. **Kyiv under fire** — German embassy damaged; 25 killed in Russian
-   strikes across Ukraine (BBC).
+## The stories
+
+**Heroes:** Kim in Beijing · Kyiv under fire, day 3 · India votes a
+bigger House (850 seats, 33% women).
+
+**Cards 4–15:** Europa Clipper flyby · Dow's 7th straight win (48,120) ·
+Bitcoin below $60,000 · November 2°C hotter · Houthi debris hits Riyadh ·
+OSCE opens in Lugano · Turkey 5.5 quake · Nepal flood toll 5,366 ·
+El Niño strongest on record · Huang grilled on smuggled chips ·
+Japan stays alert · Australia's VC hero.
+
+**ALSO 16–33:** Epstein bill (Wed) · NATO €3bn gap (Wed) · Brazil
+−0.4% (Wed) · Kenya oil (Wed) · Liverpool 2–1 · Shutdown countdown ·
+Lutnick refuses to testify · Jeffries backs a stock-trade ban ·
+Denmark–French nuclear pact · Cyprus joins Schengen · FBI NY plot ·
+Hakimi African Player of the Year · Accenture–Jio $480m · Rupee 92.97 ·
+IRGC tankers (claim) · LNG carrier hit near Hormuz · Saudi–Qatar
+defence pact · Eisenkot coalition.
 
 ## Run
 
@@ -29,9 +42,8 @@ stories from around the globe and writes it to `/output/entry.png`.
 MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-Pure Python 3 standard library — no network, no packages, no system
-fonts. The program draws its own 5x7 bitmap font and its own PNG
-encoder, so two runs write byte-identical output in under a second.
+Pure Python 3 standard library — no network, no packages. The output
+is byte-identical to the vendored `entry.png` on every run.
 
 ## Competition
 
